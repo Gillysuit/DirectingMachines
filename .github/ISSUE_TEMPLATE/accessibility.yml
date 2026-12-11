@@ -1,5 +1,5 @@
 name: Accessibility barrier
-description: Something on the store doesn't work with a keyboard, screen reader, zoom, or other assistive technology.
+description: Something on the site doesn't work with a keyboard, screen reader, zoom, or other assistive technology.
 title: "a11y: "
 labels: [accessibility]
 body:

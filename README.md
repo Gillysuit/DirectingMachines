@@ -1,6 +1,6 @@
 # Directing Machines
 
-The storefront for Directing Machines: apps for posting and scheduling.
+Directing Machines is a site dedicated to making good AI films.
 
 It's built on [Shopify Hydrogen](https://shopify.dev/docs/storefronts/headless/hydrogen)
 2026.10 and React Router 7, and runs on Shopify's Oxygen edge runtime. The
@@ -67,11 +67,11 @@ for details.
 We target WCAG 2.2 AA. Lint catches what it can at edit time, axe checks every
 page in CI, and UI changes get a manual keyboard and screen reader pass before
 merge. The rules are in [AGENTS.md](AGENTS.md#accessibility-is-a-release-requirement).
-If something on the store doesn't work for you,
+If something on the site doesn't work for you,
 [tell us](https://github.com/Gillysuit/DirectingMachines/issues/new?template=accessibility.yml).
 
 ## License
 
 The code is MIT licensed. Parts of it come from Shopify's Hydrogen template; see
-[LICENSE](LICENSE). The Directing Machines name, logo, and mascot artwork are
-not covered by the license.
+[LICENSE](LICENSE). The Directing Machines name, logo, mascot artwork, films,
+and written content are not covered by the license.
