@@ -37,8 +37,7 @@ export function ComingSoonHero() {
           Coming soon.
         </h1>
         <p className="text-stage-ink-muted mx-auto mt-5 max-w-[40ch] text-base leading-relaxed md:text-lg">
-          Posting and scheduling apps for people who direct agents. The crew is resting between
-          takes.
+          Dedicated to making good AI films. The crew is resting between takes.
         </p>
       </div>
 

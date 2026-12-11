@@ -5,7 +5,7 @@ export function meta() {
     { title: "Directing Machines: coming soon" },
     {
       name: "description",
-      content: "Posting and scheduling apps for people who direct agents. Coming soon.",
+      content: "Directing Machines is dedicated to making good AI films. Coming soon.",
     },
   ];
 }
