@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "ignorePatterns": [
+    ".agents",
+    ".claude",
+    ".react-router",
+    ".shopify",
+    "build",
+    "dist",
+    "node_modules",
+    "package-lock.json",
+    "*.generated.*"
+  ]
+}

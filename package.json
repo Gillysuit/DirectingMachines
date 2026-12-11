@@ -5,10 +5,16 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
+    "check": "npm run typecheck && npm run lint && npm run lint:comments && npm run format:check && npm run build",
     "deploy": "shopify hydrogen deploy --assets-dir dist/client --worker-dir dist/server",
     "dev": "vite dev",
     "dev:https": "hydrogen skills check --mode=warn && vite dev",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint",
+    "lint:comments": "bash scripts/lint-comments.sh",
     "preview": "react-router build && vite preview",
+    "test:e2e": "playwright test",
     "typecheck": "react-router typegen && tsc && hydrogen gql check --fail-on-warn"
   },
   "dependencies": {
@@ -21,6 +27,8 @@
     "react-router": "7.15.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "@react-router/dev": "7.15.1",
     "@shopify/cli": "4.8.1",
     "@shopify/mini-oxygen": "4.3.0",
@@ -31,6 +39,8 @@
     "@types/react-dom": "^19.2.3",
     "gql.tada": "^1.9.2",
     "graphql": "^16.13.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "vite": "^8.0.3"

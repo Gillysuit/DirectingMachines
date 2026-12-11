@@ -9,3 +9,11 @@ storefront-graphql-env.d.ts
 customer-account-graphql-env.d.ts
 
 .shopify
+tsconfig.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# PR screenshots
+.pr-shots/
