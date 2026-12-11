@@ -51,7 +51,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const buttonClass =
   "rounded-button focus-visible:outline-accent inline-flex h-11 items-center justify-center px-5 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]";
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   return [{ title: "Account · CORE" }];
 }
 
@@ -60,7 +60,7 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   if (!customerAccount) return { status: "unavailable" } as const;
 
   const { client, session, sessionManager, requestContext } = customerAccount;
-  // Reading the token marks the response as personalized, so it is never cached.
+  /** Reading the token marks the response as personalized, so it is never cached. */
   const accessToken = await session.getOrRefreshAccessToken(sessionManager, requestContext);
   const searchParams = new URL(request.url).searchParams;
   if (!accessToken) {
@@ -145,7 +145,7 @@ function SignIn({ loginFailed }: { loginFailed: boolean }) {
 }
 
 function LogoutForm() {
-  // A plain <form>: the logout redirect needs a full page navigation.
+  /** A plain <form>: the logout redirect needs a full page navigation. */
   return (
     <form method="post" action="/account/logout" className="mt-6">
       <button type="submit" className={`button-outline cursor-pointer ${buttonClass}`}>

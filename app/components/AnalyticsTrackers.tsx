@@ -11,6 +11,7 @@ export function PageViewedTracker() {
 
   useEffect(() => {
     window.Shopify?.analytics?.publish(AnalyticsEvent.PAGE_VIEWED);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- once per URL
   }, [pageKey]);
 
   return null;
@@ -26,7 +27,7 @@ function toAnalyticsCart(cart: CartData): AnalyticsCart | null {
       nodes: cart.lines.nodes.flatMap((line) => {
         const merchandise = line.merchandise;
         const product = merchandise?.product;
-        // Optimistic lines may not have product details yet.
+        /** Optimistic lines may not have product details yet. */
         if (!merchandise?.id || !product?.id || !product.title || !product.vendor) {
           return [];
         }

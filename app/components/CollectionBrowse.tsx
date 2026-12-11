@@ -365,7 +365,7 @@ function PriceRangeFacet({
 
   useEffect(() => {
     function restoreHistoryPrice() {
-      // Cancel the draft before the history loader settles, even when the price is unchanged.
+      /** Cancel the draft before the history loader settles, even when the price is unchanged. */
       if (timer.current) clearTimeout(timer.current);
       timer.current = null;
       const { filters } = parseCollectionParams(new URLSearchParams(window.location.search));
@@ -736,10 +736,12 @@ export function useLoadMore<T>(
   const appendedSearches = useRef(new Set<string>());
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- reset on navigation
     setNodes(initialNodes);
     setPageInfo(initialPageInfo);
     requestedSearch.current = null;
     appendedSearches.current.clear();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reset key
   }, [dataSearch, initialNodes, initialPageInfo]);
 
   useEffect(() => {

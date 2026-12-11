@@ -56,6 +56,7 @@ function useCartStatusMessage(): string {
   const [sawPending, setSawPending] = useState(false);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- latch on first pending
     if (isPending) setSawPending(true);
   }, [isPending]);
 
@@ -95,8 +96,10 @@ export function CartLineItem({
     .join(" / ");
   const errorId = `cart-line-error-${line.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
-  // Removing a line unmounts the control that holds focus. Move focus to the same
-  // control on a neighbouring line (or `emptyCartFocusId`) while the line still exists.
+  /**
+   * Removing a line unmounts the control that holds focus. Move focus to the same
+   * control on a neighbouring line (or `emptyCartFocusId`) while the line still exists.
+   */
   const moveFocusBeforeRemoval = (event: SubmitEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
     if (!form.contains(document.activeElement)) return;
