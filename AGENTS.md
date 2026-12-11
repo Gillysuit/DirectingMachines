@@ -201,8 +201,10 @@ axe spec.
 - Use imperative commit messages ("add cart drawer", not "added cart drawer"),
   one logical change per commit.
 - Branch from `main`. `main` is deployed to Oxygen on every push.
-- PRs that change UI include screenshots of the running app: the new state,
-  plus before and after when existing UI changes.
+- Write PR descriptions with the `pr-description` skill
+  (`.agents/skills/pr-description/`): a 1 to 2.5 sentence summary, terse
+  bullets, and 2x screenshots for any UI change
+  (`node scripts/pr-screenshots.mjs`).
 - Don't deploy, push, force-push, or run destructive git commands unless the
   owner asks.
 

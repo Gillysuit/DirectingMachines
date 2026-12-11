@@ -1,15 +1,9 @@
-<!-- This repository does not accept outside pull requests. See CONTRIBUTING.md. -->
+<!-- Outside pull requests aren't accepted; see CONTRIBUTING.md. Format: .agents/skills/pr-description/SKILL.md -->
 
-## What and why
+<!-- Summary: 1 to 2.5 sentences. What changed and why. -->
 
-## How I verified it
-
-- [ ] `npm run check`
-- [ ] `npm run test:e2e`
-- [ ] Keyboard-only pass of the changed flow
-- [ ] Screen reader pass (VoiceOver or NVDA) for UI changes
-- [ ] `prefers-reduced-motion` checked for anything that moves
+- <!-- Major changes only, a few words each -->
 
 ## Screenshots
 
-<!-- UI changes: the new state, and before/after when existing UI changes. mock.shop or a dev store only. -->
+<!-- UI changes only: desktop and mobile at 2x, before and after when existing UI changes. Delete for non-UI PRs. -->
