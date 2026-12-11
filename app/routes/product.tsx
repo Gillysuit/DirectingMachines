@@ -279,6 +279,7 @@ function ProductGallery({
   const primaryImageUrl = images[0]?.url;
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // oxlint-disable-next-line react/set-state-in-effect, react/exhaustive-effect-dependencies -- reset on image change
   useEffect(() => setActiveIndex(0), [primaryImageUrl]);
 
   return (
@@ -293,6 +294,7 @@ function ProductGallery({
           data-product-gallery-track
           className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-2 md:overflow-visible"
           style={{ scrollbarWidth: "none" }}
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard scroll
           tabIndex={0}
           onScroll={(event) => {
             const track = event.currentTarget;
@@ -414,8 +416,10 @@ function InventoryHint({ selectedVariant }: { selectedVariant: ProductVariant | 
   );
 }
 
-// Mirrors React Router's own Link guard: a modified or non-primary click belongs to
-// the browser (new tab, new window), so the href must stay in charge of it.
+/**
+ * Mirrors React Router's own Link guard: a modified or non-primary click belongs to
+ * the browser (new tab, new window), so the href must stay in charge of it.
+ */
 function isPlainActivation(event: MouseEvent<HTMLAnchorElement>) {
   return (
     !event.defaultPrevented &&
@@ -518,10 +522,12 @@ function VariantOptions({ product }: { product: ProductData }) {
                   );
                 }
 
-                // Every selectable value is an <a> whichever product it belongs to. The
-                // activated value flips from cross-product to same-product after the
-                // navigation, and a change of element type there would remount the
-                // focused control and drop focus to <body>.
+                /**
+                 * Every selectable value is an <a> whichever product it belongs to. The
+                 * activated value flips from cross-product to same-product after the
+                 * navigation, and a change of element type there would remount the
+                 * focused control and drop focus to <body>.
+                 */
                 return (
                   <Link
                     key={valueName}
@@ -538,9 +544,11 @@ function VariantOptions({ product }: { product: ProductData }) {
                         : (event) => {
                             if (!isPlainActivation(event)) return;
                             registered.onClick();
-                            // onSelect has already navigated with the provider's replace
-                            // and revalidation settings. Letting Link navigate too would
-                            // refetch the loader that a resolved selection just skipped.
+                            /**
+                             * onSelect has already navigated with the provider's replace
+                             * and revalidation settings. Letting Link navigate too would
+                             * refetch the loader that a resolved selection just skipped.
+                             */
                             event.preventDefault();
                           }
                     }
@@ -557,6 +565,10 @@ function VariantOptions({ product }: { product: ProductData }) {
   );
 }
 
+function clamp(value: number) {
+  return Math.min(99, Math.max(1, value));
+}
+
 function QuantitySelector({
   quantity,
   setQuantity,
@@ -565,7 +577,6 @@ function QuantitySelector({
   setQuantity: (quantity: number) => void;
 }) {
   const { register } = useProductForm();
-  const clamp = (value: number) => Math.min(99, Math.max(1, value));
 
   return (
     <div className="shrink-0">
@@ -730,6 +741,7 @@ function ProductInfo({
         </summary>
         <div className="richtext text-on-surface-secondary px-1 pb-4 text-sm">
           {product.descriptionHtml ? (
+            // oxlint-disable-next-line react/no-danger -- staff-authored Shopify HTML
             <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
           ) : (
             <p>{product.description}</p>
