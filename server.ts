@@ -1,7 +1,7 @@
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import * as serverBuild from "virtual:react-router/server-build";
 
-import { envContext } from "~/lib/env";
+import { cacheContext, envContext, waitUntilContext } from "~/lib/env";
 
 /**
  * Export a fetch handler in module format for Oxygen / mini-oxygen.
@@ -28,10 +28,9 @@ export default {
       }
 
       const routerContext = new RouterContextProvider();
-      routerContext.cache = await caches.open("hydrogen-v1");
+      routerContext.set(cacheContext, await caches.open("hydrogen-v1"));
       routerContext.set(envContext, env);
-      routerContext.env = env;
-      routerContext.waitUntil = executionContext.waitUntil.bind(executionContext);
+      routerContext.set(waitUntilContext, executionContext.waitUntil.bind(executionContext));
 
       const handleRequest = createRequestHandler(serverBuild, process.env.NODE_ENV);
       return handleRequest(request, routerContext as never);
@@ -42,9 +41,11 @@ export default {
   },
 };
 
-// Behind a proxy that terminates TLS, such as a tunnel, the worker sees `http:`
-// with `x-forwarded-proto: https`. Customer Account OAuth needs the public
-// `https:` origin.
+/**
+ * Behind a proxy that terminates TLS, such as a tunnel, the worker sees `http:`
+ * with `x-forwarded-proto: https`. Customer Account OAuth needs the public
+ * `https:` origin.
+ */
 function toPublicRequest(request: Request): Request {
   const url = new URL(request.url);
   if (url.protocol !== "http:" || request.headers.get("x-forwarded-proto") !== "https") {

@@ -1,3 +1,4 @@
+import type { CacheInstance } from "@shopify/hydrogen";
 import { createContext } from "react-router";
 
 export type Env = {
@@ -12,3 +13,5 @@ export type Env = {
 };
 
 export const envContext = createContext<Env>();
+export const cacheContext = createContext<CacheInstance>();
+export const waitUntilContext = createContext<ExecutionContext["waitUntil"]>();
