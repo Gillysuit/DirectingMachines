@@ -127,8 +127,8 @@
   --aspect-portrait: 4/5;
   --aspect-landscape: 16/9;
 
-  /* Stage: the movie-set hero. The shader in
-     components/movie-set/stage-shader.ts mirrors these as constants. */
+  /* Stage: the coming-soon hero. The shader in
+     components/coming-soon/stage-shader.ts mirrors these as constants. */
   --color-stage: #0b0b0d;
   --color-stage-raised: #17161a;
   --color-stage-floor: #221e1c;

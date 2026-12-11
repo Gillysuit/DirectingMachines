@@ -1,6 +1,6 @@
 /**
- * The WebGL2 lighting layer for the movie-set hero: sweeping spotlights
- * through haze, floor pools, dust, and film grain, in one fragment shader.
+ * The WebGL2 lighting layer for the coming-soon hero: one keylight through
+ * haze onto the chair, a floor pool, dust, and film grain, in one shader.
  * Loaded lazily; `createStageRenderer` returns null whenever WebGL2 or the
  * shader is unavailable, and the CSS poster underneath stays in charge.
  * Colors mirror the `--color-stage-*` tokens in app/tokens.css.
@@ -47,14 +47,8 @@ float fbm(vec2 p) {
 float beam(vec2 p, vec2 origin, float angle, float width) {
   vec2 d = p - origin;
   float a = atan(d.x, -d.y);
-  float edge = smoothstep(width, width * 0.3, abs(a - angle));
-  return edge * smoothstep(1.7, 0.1, length(d));
-}
-
-float pool(vec2 p, vec2 origin, float angle, float floorY) {
-  float x = origin.x + tan(angle) * (origin.y - floorY);
-  vec2 d = vec2((p.x - x) * 2.2, (p.y - floorY) * 9.0);
-  return exp(-dot(d, d));
+  float edge = smoothstep(width, width * 0.25, abs(a - angle));
+  return edge * smoothstep(1.9, 0.2, length(d));
 }
 
 void main() {
@@ -62,38 +56,29 @@ void main() {
   float aspect = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * aspect, uv.y);
   float t = uTime;
-  float floorY = 0.24;
+  float floorY = 0.07;
 
-  vec3 col = mix(FLOOR, STAGE, smoothstep(floorY - 0.02, floorY + 0.35, uv.y));
+  vec3 col = mix(FLOOR, STAGE, smoothstep(floorY, floorY + 0.4, uv.y));
 
-  float haze = fbm(p * 2.4 + vec2(t * 0.025, t * 0.012));
-  float sweep = uScroll * 0.35;
+  vec2 origin = vec2(aspect * 0.5, 1.3);
+  float angle = sin(t * 0.11) * 0.012;
+  float key = beam(p, origin, angle, 0.15);
+  float haze = fbm(p * 2.2 + vec2(t * 0.018, t * 0.008));
+  float breathe = 1.0 + sin(t * 0.5) * 0.03;
+  col += WARM * key * (0.3 + 0.9 * haze) * 0.26 * breathe;
 
-  vec2 o1 = vec2(aspect * 0.28, 1.12);
-  vec2 o2 = vec2(aspect * 0.62, 1.15);
-  vec2 o3 = vec2(aspect * 0.9, 1.1);
-  float a1 = -0.28 + sin(t * 0.21) * 0.16 + sweep;
-  float a2 = 0.12 + sin(t * 0.17 + 2.0) * 0.18 - sweep;
-  float a3 = 0.34 + sin(t * 0.13 + 4.0) * 0.12 + sweep * 0.5;
+  vec2 poolD = vec2((p.x - origin.x - tan(angle) * 1.2) * 2.6, (uv.y - floorY) * 10.0);
+  col += WARM * exp(-dot(poolD, poolD)) * 0.2;
+  col += ACCENT * exp(-dot(poolD * 0.6, poolD * 0.6)) * 0.03;
 
-  float b1 = beam(p, o1, a1, 0.16);
-  float b2 = beam(p, o2, a2, 0.13);
-  float b3 = beam(p, o3, a3, 0.11);
-
-  float hazeLight = 0.35 + 0.9 * haze;
-  col += WARM * (b1 + b3) * hazeLight * 0.22;
-  col += ACCENT * b2 * hazeLight * 0.2;
-  col += WARM * (pool(p, o1, a1, floorY) + pool(p, o3, a3, floorY)) * 0.18;
-  col += ACCENT * pool(p, o2, a2, floorY) * 0.16;
-
-  vec2 dustGrid = p * 70.0 + vec2(0.0, t * 1.1);
+  vec2 dustGrid = p * 70.0 + vec2(t * 0.15, t * 0.35);
   vec2 mote = fract(dustGrid) - 0.5;
   float dust = step(0.985, hash(floor(dustGrid))) * smoothstep(0.22, 0.0, length(mote));
-  col += WARM * dust * (b1 + b2 + b3) * 0.6;
+  col += WARM * dust * key * 0.7;
 
-  col += (hash(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.035;
+  col += (hash(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.03;
   vec2 v = uv - 0.5;
-  col *= 1.0 - dot(v, v) * 0.9;
+  col *= 1.0 - dot(v, v) * 1.1;
   col *= 1.0 - uScroll * 0.4;
 
   outColor = vec4(col, 1.0);
