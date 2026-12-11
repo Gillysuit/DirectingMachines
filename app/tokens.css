@@ -126,6 +126,18 @@
   /* Aspect ratios */
   --aspect-portrait: 4/5;
   --aspect-landscape: 16/9;
+
+  /* Stage: the coming-soon hero. The shader in
+     components/coming-soon/stage-shader.ts mirrors these as constants. */
+  --color-stage: #0b0b0d;
+  --color-stage-raised: #17161a;
+  --color-stage-floor: #221e1c;
+  --color-stage-ink: #f2efe9;
+  --color-stage-ink-muted: #bdb8ae;
+  --color-stage-accent: #ff5a36;
+  --color-stage-accent-ink: #0b0b0d;
+  --color-stage-steel: #8a8f98;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 :root {

@@ -59,18 +59,20 @@ For anything else on the Shopify platform, use the
 
 ## Architecture
 
-| Path               | Owns                                                            |
-| ------------------ | --------------------------------------------------------------- |
-| `server.ts`        | Oxygen fetch handler: request context, cache, `waitUntil`       |
-| `app/root.tsx`     | Document shell, skip link, Shopify scripts, consent             |
-| `app/routes.ts`    | Route table; route modules live in `app/routes/`                |
-| `app/routes/*.tsx` | One page each: its GraphQL query, `loader`, `meta`, component   |
-| `app/components/`  | Shared UI (header, drawers, cards)                              |
-| `app/lib/`         | Server and shared helpers: storefront client, session, cart     |
-| `app/tokens.css`   | Design tokens. The only place a raw color value may appear.     |
-| `app/app.css`      | App-wide CSS the tokens do not own (drawer motion, scroll lock) |
-| `e2e/`             | Playwright specs; `accessibility.spec.ts` gates every page      |
-| `lint-rules/`      | Local oxlint JS plugin rules                                    |
+| Path                          | Owns                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `server.ts`                   | Oxygen fetch handler: request context, cache, `waitUntil`                                    |
+| `app/root.tsx`                | Document shell, skip link, Shopify scripts, consent                                          |
+| `app/routes.ts`               | Route table; route modules live in `app/routes/`                                             |
+| `app/routes/*.tsx`            | One page each: its GraphQL query, `loader`, `meta`, component                                |
+| `app/components/`             | Shared UI (header, drawers, cards)                                                           |
+| `app/lib/`                    | Server and shared helpers: storefront client, session, cart                                  |
+| `app/tokens.css`              | Design tokens, the only place for raw colors (stage shader and poster gradients mirror them) |
+| `app/styles/`                 | CSS for one feature too big for utilities, such as `coming-soon.css`                         |
+| `app/components/coming-soon/` | Coming-soon home: poster, chair, lazy WebGL keylight                                         |
+| `app/app.css`                 | App-wide CSS the tokens do not own (drawer motion, scroll lock)                              |
+| `e2e/`                        | Playwright specs; `accessibility.spec.ts` gates every page                                   |
+| `lint-rules/`                 | Local oxlint JS plugin rules                                                                 |
 
 Keep business logic runtime-neutral. Oxygen is a Workers runtime: no Node-only
 APIs (`fs`, `path`, `Buffer` as a global) in `app/` or `server.ts`. Read secrets
@@ -115,6 +117,29 @@ fallback.
   origins are added on purpose, in one place, with a reason.
 - **Raw HTML** (`dangerouslySetInnerHTML`) is only for staff-authored Shopify
   content such as product descriptions, with a lint-disable that says so.
+
+## Motion and graphics
+
+The coming-soon hero (`app/components/coming-soon/`) is the template for anything that
+moves:
+
+- **The poster is the product.** Server-render the content and a static
+  CSS/SVG version first. That is what no-JS, no-WebGL, reduced-motion, and
+  Save-Data visitors get, and it must look finished on its own.
+- **WebGL is an enhancement.** Load it with `import()` on idle, render it at
+  reduced resolution, and stop the loop when it is off screen, in a hidden tab,
+  or paused. Handle `webglcontextlost`. Plain WebGL2 and a fragment shader beat
+  a 3D library for backdrops; add one only when a scene needs real geometry.
+- **Subtle, and CSS for characters.** Motion is slow and quiet: breathing,
+  drifting haze, never flashing. Character motion is `transform` and `opacity`
+  keyframes inside `@media (prefers-reduced-motion: no-preference)`. Scroll
+  effects use `animation-timeline: view()` behind `@supports`, not listeners.
+- **Pause control.** Anything that moves for more than 5 seconds gets a
+  visible pause button that also freezes the shader clock (WCAG 2.2.2).
+- **Decorative means hidden.** Canvas and scene SVGs are `aria-hidden`. The
+  message lives in real text with a scrim behind it for contrast.
+- **Original characters only.** The mascots are our own designs. Don't redraw
+  another company's mascot, even renamed.
 
 ## Accessibility is a release requirement
 
