@@ -1,8 +1,8 @@
 # Directing Machines: agent guide
 
-This is the storefront for Directing Machines, where we sell posting and
-scheduling apps. It is a public repository on purpose: it shows how we build on
-Shopify Hydrogen and Oxygen with coding agents. Write every change as if a
+This is the site for Directing Machines, dedicated to making good AI films.
+It is a public repository on purpose: it shows how we build on Shopify
+Hydrogen and Oxygen with coding agents. Write every change as if a
 stranger will read it to learn from, because one will.
 
 ## Stack
@@ -143,8 +143,9 @@ moves:
 
 ## Accessibility is a release requirement
 
-Ecommerce sites are frequent targets of accessibility lawsuits, and they are
-also simply used by people with disabilities. We target **WCAG 2.2 AA** and
+Commercial sites, especially ones that sell online, are frequent targets of
+accessibility lawsuits, and they are also simply used by people with
+disabilities. We target **WCAG 2.2 AA** and
 treat a failure as a bug that blocks the merge, not as polish.
 
 - **Semantics first.** One `<h1>` per page, headings in order, landmarks
