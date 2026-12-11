@@ -22,7 +22,7 @@ import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
 import { useNonce } from "~/lib/csp";
 import { createRequestCustomerAccount, customerAccountContext } from "~/lib/customer-account";
-import { envContext } from "~/lib/env";
+import { cacheContext, envContext, waitUntilContext } from "~/lib/env";
 import { predictiveSearchHandlers } from "~/lib/predictive-search-handlers";
 import { loadRootLayout } from "~/lib/root-layout";
 import { routeTemplates } from "~/lib/route-templates";
@@ -45,8 +45,8 @@ export const middleware: Route.MiddlewareFunction[] = [
     const storefrontClient = createRequestStorefrontClient(
       request,
       env,
-      context.cache,
-      context.waitUntil,
+      context.get(cacheContext),
+      context.get(waitUntilContext),
     );
     const requestContext = storefrontClient.requestContext;
     const customerAccount = await createRequestCustomerAccount(request, env, requestContext);
@@ -107,7 +107,7 @@ export async function loader({ context, request }: Route.LoaderArgs) {
 export function Layout({ children }: { children: ReactNode }) {
   const nonce = useNonce();
   const navigate = useNavigate();
-  // Absent when the root loader failed (error page only).
+  // absent on the error page
   const rootData = useRouteLoaderData<typeof loader>("root");
 
   return (

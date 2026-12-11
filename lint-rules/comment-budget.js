@@ -5,7 +5,8 @@
  * cycle. Ported from the TimeGummy ESLint rules; runs as an oxlint JS plugin.
  */
 
-const DIRECTIVES = /^(eslint|oxlint|@ts-|prettier-|oxfmt-|c8 |v8 |istanbul|TODO|FIXME|@type)/;
+const DIRECTIVES =
+  /^(\/ ?<reference|eslint|oxlint|@ts-|prettier-|oxfmt-|c8 |v8 |istanbul|TODO|FIXME|@type)/;
 const SEPARATOR = /^[^\p{L}\p{N}]*$/u;
 
 /** Inline `//` comments are labels: short, and not sentences. */
