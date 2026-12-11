@@ -6,7 +6,7 @@ import {
   COLLECTION_CARD_FRAGMENT,
   type CollectionCardData,
 } from "~/components/CollectionCard";
-import { HomeHero } from "~/components/HomeHero";
+import { MovieSetHero } from "~/components/movie-set/MovieSetHero";
 import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
 import { selectHomeHero } from "~/lib/home-hero";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -71,12 +71,10 @@ export async function loader({ context }: Route.LoaderArgs) {
   const storefrontClient = context.get(storefrontClientContext);
   const { data } = await storefrontClient.graphql(HOME_QUERY);
 
-  // New arrivals: the most recently created products (by creation date, not
-  // publication date), newest first, in the order the Storefront API returns.
+  /** Newest by creation date (not publication), as the API orders them. */
   const featuredProducts: ProductCardData[] = data?.products.nodes ?? [];
   const featuredCollections: CollectionCardData[] = data?.collections.nodes ?? [];
-  // The hero features the most recently updated collection, independent of the
-  // category list above.
+  /** Hero CTA target: the most recently updated collection. */
   const heroCollections = data?.heroCollections.nodes ?? [];
 
   return {
@@ -164,7 +162,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="flex-1" id="main-content" tabIndex={-1}>
-      <HomeHero hero={hero} />
+      <MovieSetHero to={hero.to} />
       <NewArrivals products={loaderData.featuredProducts} />
       <ShopByCategory collections={loaderData.featuredCollections} />
     </main>

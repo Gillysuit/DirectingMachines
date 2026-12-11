@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./styles/movie-set.css";
 
 /* App-only CSS the frozen core (tokens.css) does not own.
  *

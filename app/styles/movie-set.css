@@ -1,0 +1,258 @@
+/* Movie-set hero. Layers, back to front: CSS poster, WebGL canvas, set and
+ * cast (SVG), copy. Every animation is transform or opacity only, stops under
+ * prefers-reduced-motion, and pauses with [data-paused] or off screen. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("/fonts/instrument-serif-regular.woff2") format("woff2");
+}
+
+.movie-set {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  padding-block: 3rem 13rem;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+}
+
+@media (min-width: 48rem) {
+  .movie-set {
+    min-block-size: min(88svh, 760px);
+    padding-block: clamp(3rem, 9vh, 6rem) clamp(11rem, 30vh, 16rem);
+  }
+}
+
+.movie-set-backdrop,
+.movie-set-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* the poster: the hero without WebGL */
+.movie-set-backdrop {
+  background:
+    radial-gradient(60% 12% at 30% 78%, rgb(255 224 189 / 0.16), transparent 70%),
+    radial-gradient(40% 10% at 64% 80%, rgb(255 90 54 / 0.16), transparent 70%),
+    conic-gradient(
+      from 168deg at 26% -8%,
+      transparent 0 8deg,
+      rgb(255 224 189 / 0.1) 14deg 22deg,
+      transparent 30deg
+    ),
+    conic-gradient(
+      from 176deg at 62% -10%,
+      transparent 0 9deg,
+      rgb(255 90 54 / 0.1) 14deg 20deg,
+      transparent 27deg
+    ),
+    linear-gradient(to top, var(--color-stage-floor) 0 24%, var(--color-stage) 60%);
+}
+
+.movie-set-canvas {
+  opacity: 0;
+}
+
+.movie-set-canvas[data-ready] {
+  opacity: 1;
+  transition: opacity 900ms ease-out;
+}
+
+/* a scrim keeps the copy above 4.5:1 wherever the beams land */
+.movie-set-copy {
+  position: relative;
+  inline-size: 100%;
+}
+
+.movie-set-copy::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -40vw -4rem -10vw;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(11 11 13 / 0.78), transparent);
+  pointer-events: none;
+}
+
+.movie-set-pause {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 2;
+  background: rgb(11 11 13 / 0.72);
+  border: 1px solid var(--color-stage-steel);
+}
+
+/* Stage */
+
+.stage-set {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: -1;
+  block-size: clamp(12rem, 36vh, 18rem);
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.stage-props,
+.stage-cast {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mascot {
+  position: absolute;
+  inset-block-end: var(--lane);
+  inset-inline-start: 0;
+  inline-size: var(--size);
+  transform: translateX(var(--rest));
+}
+
+.mascot svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.mascot-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.mascot-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-clap {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot {
+    animation: mascot-run var(--duration) linear var(--delay) infinite;
+  }
+
+  .mascot-bob {
+    animation: mascot-bob 420ms ease-in-out infinite alternate;
+  }
+
+  .mascot-leg {
+    animation: mascot-stride 420ms ease-in-out infinite alternate;
+  }
+
+  .mascot-leg-back {
+    animation-direction: alternate-reverse;
+  }
+
+  .mascot-spin {
+    animation: mascot-spin 2.4s linear infinite;
+  }
+
+  .mascot-clap {
+    animation: mascot-clap 3.2s ease-in-out infinite;
+  }
+
+  .movie-set[data-paused] :is(.mascot, .mascot *) {
+    animation-play-state: paused;
+  }
+
+  /* scroll: the set dollies in and the copy lifts away */
+  @supports (animation-timeline: view()) {
+    .stage-props {
+      animation: stage-dolly linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .movie-set-copy {
+      animation: copy-lift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+  }
+}
+
+@keyframes mascot-run {
+  0% {
+    transform: translateX(-20cqw) scaleX(1);
+  }
+  48% {
+    transform: translateX(105cqw) scaleX(1);
+  }
+  50% {
+    transform: translateX(105cqw) scaleX(-1);
+  }
+  98% {
+    transform: translateX(-20cqw) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-20cqw) scaleX(1);
+  }
+}
+
+@keyframes mascot-bob {
+  to {
+    transform: translateY(-6%);
+  }
+}
+
+@keyframes mascot-stride {
+  from {
+    transform: rotate(24deg);
+  }
+  to {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes mascot-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes mascot-clap {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  86% {
+    transform: rotate(-22deg);
+  }
+  92% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes stage-dolly {
+  to {
+    transform: scale(1.12) translateY(4%);
+  }
+}
+
+@keyframes copy-lift {
+  to {
+    transform: translateY(-12%);
+    opacity: 0;
+  }
+}
+
+/* nothing moves, so nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .movie-set-pause {
+    display: none;
+  }
+}
